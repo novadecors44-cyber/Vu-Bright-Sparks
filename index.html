@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VU Bright Sparks - Quiz PDF Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>VU Bright Sparks Quiz Generator</h1>
+        <p>Convert Your Questions to Professional PDFs</p>
+    </div>
+
+    <!-- SETTINGS SECTION -->
+    <div class="settings-section">
+        <h2>⚙️ Quiz Settings</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Quiz Title:</label>
+                <input type="text" id="quizTitle" placeholder="E.g., CS301 - Mid Term MCQs" value="CS301 - Mid Term MCQs | VU Bright Sparks">
+            </div>
+            <div class="form-group">
+                <label>Admin Contact:</label>
+                <input type="text" id="adminName" placeholder="E.g., Admin: Syed | 0325 255 3555" value="Admin: Syed | 0325 255 3555">
+            </div>
+        </div>
+    </div>
+
+    <!-- INPUT SECTION -->
+    <div class="input-section">
+        <h2>📥 Input Data</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('file')">📁 Upload File</button>
+            <button class="tab-btn" onclick="switchTab('text')">✏️ Paste Text</button>
+        </div>
+
+        <!-- FILE UPLOAD TAB -->
+        <div id="file-tab" class="tab-content active">
+            <div class="form-group">
+                <label>Select File (.txt, .pdf, .docx):</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept=".txt,.pdf,.docx" onchange="handleFileUpload(event)">
+                    <span class="file-label">📁 Choose File</span>
+                </div>
+                <small>✅ Supported: TXT, PDF, DOCX</small>
+            </div>
+            <button class="btn btn-upload" onclick="processFile()">📂 Process File</button>
+        </div>
+
+        <!-- TEXT PASTE TAB -->
+        <div id="text-tab" class="tab-content">
+            <div class="form-group">
+                <label>Paste Your MCQs Text:</label>
+                <textarea id="textInput" placeholder="Paste your MCQs text here..." rows="12"></textarea>
+            </div>
+            <button class="btn btn-upload" onclick="processText()">✅ Process Text</button>
+        </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+        <button class="btn btn-preview" onclick="previewPDF()">👁️ Preview</button>
+        <button class="btn btn-download" onclick="showDownloadOptions()">📥 Download</button>
+    </div>
+</div>
+
+<!-- PDF Preview Modal -->
+<div id="previewModal" class="modal" style="display: none;">
+    <div class="modal-content pdf-modal">
+        <button class="close-btn" onclick="closePreview()">✕</button>
+        <div id="pdfContent" class="pdf-preview"></div>
+    </div>
+</div>
+
+<!-- Download Options Modal -->
+<div id="downloadModal" class="modal" style="display: none;">
+    <div class="modal-content download-options-modal">
+        <button class="close-btn" onclick="closeDownloadModal()">✕</button>
+        <h2>📥 Select Format</h2>
+        <div class="format-buttons">
+            <button class="format-btn" onclick="downloadPDF()">
+                <span class="format-icon">📄</span>
+                <span class="format-name">PDF</span>
+            </button>
+            <button class="format-btn" onclick="downloadDOCX()">
+                <span class="format-icon">📋</span>
+                <span class="format-name">DOCX</span>
+            </button>
+            <button class="format-btn" onclick="downloadTXT()">
+                <span class="format-icon">📝</span>
+                <span class="format-name">TXT</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
